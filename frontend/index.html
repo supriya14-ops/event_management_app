@@ -1,0 +1,1353 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EventCraft - Premium Event Management & Planning Platform</title>
+  <meta name="description" content="We plan your events like our own. Professional event management for Weddings, Birthdays, Corporate Galas, Engagements, and College Fests.">
+  
+  <!-- Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-primary: #0a0e1a;
+      --bg-secondary: #121829;
+      --bg-card: rgba(18, 24, 41, 0.88);
+      --bg-glass: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+
+      --accent-gold: #f59e0b;
+      --accent-purple: #8b5cf6;
+      --accent-pink: #ec4899;
+      --accent-gradient: linear-gradient(135deg, #ec4899 0%, #8b5cf6 50%, #3b82f6 100%);
+      --gold-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --text-inverse: #111827;
+
+      --nav-bg: rgba(10, 14, 26, 0.95);
+      
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+    }
+
+    [data-theme='light'] {
+      --bg-primary: #f8fafc;
+      --bg-secondary: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.92);
+      --bg-glass: rgba(0, 0, 0, 0.03);
+      --glass-border: rgba(229, 231, 235, 0.8);
+      --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --text-inverse: #ffffff;
+
+      --nav-bg: rgba(255, 255, 255, 0.98);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6 { font-family: 'Outfit', sans-serif; font-weight: 700; }
+    a { color: inherit; text-decoration: none; }
+
+    .glass-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius-md);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(236, 72, 153, 0.4);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .text-gradient {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .text-gold {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      background: rgba(139, 92, 246, 0.15);
+      color: var(--accent-purple);
+      border: 1px solid rgba(139, 92, 246, 0.3);
+    }
+    .badge-gold {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--accent-gold);
+      border-color: rgba(245, 158, 11, 0.3);
+    }
+    .badge-green {
+      background: rgba(16, 185, 129, 0.15);
+      color: #10b981;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .badge-red {
+      background: rgba(239, 68, 68, 0.15);
+      color: #ef4444;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+    .badge-blue {
+      background: rgba(59, 130, 246, 0.15);
+      color: #3b82f6;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 26px;
+      border-radius: var(--radius-full);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--accent-gradient);
+      color: #ffffff;
+      box-shadow: 0 4px 20px rgba(236, 72, 153, 0.35);
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(236, 72, 153, 0.5);
+    }
+    .btn-secondary {
+      background: var(--bg-glass);
+      color: var(--text-main);
+      border: 1px solid var(--glass-border);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+    }
+    .btn-gold {
+      background: var(--gold-gradient);
+      color: #ffffff;
+      box-shadow: 0 4px 20px rgba(245, 158, 11, 0.35);
+    }
+    .btn-success {
+      background: #10b981;
+      color: #ffffff;
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.2);
+      color: #ef4444;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+    .btn-danger:hover {
+      background: #ef4444;
+      color: #ffffff;
+    }
+    .btn-sm { padding: 8px 16px; font-size: 0.85rem; }
+    .btn-lg { padding: 16px 36px; font-size: 1.05rem; }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .section-padding { padding: 80px 0; }
+    .section-title { text-align: center; max-width: 700px; margin: 0 auto 50px auto; }
+    .section-title h2 { font-size: 2.5rem; margin-bottom: 12px; }
+    .section-title p { color: var(--text-muted); font-size: 1.05rem; }
+
+    .grid { display: grid; gap: 28px; }
+    .grid-cols-1 { grid-template-columns: repeat(1, 1fr); }
+    .grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+    @media (max-width: 1024px) {
+      .grid-cols-4, .grid-cols-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .grid-cols-4, .grid-cols-3, .grid-cols-2 { grid-template-columns: 1fr; }
+    }
+
+    /* Modal Overlay */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      overflow-y: auto;
+      padding: 20px;
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--glass-border);
+      background: var(--bg-secondary);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent-purple);
+    }
+    
+    /* Fix Select Dropdown Option Styling Across All Browsers */
+    select.form-input option {
+      background-color: #121829 !important;
+      color: #f3f4f6 !important;
+      padding: 12px;
+      font-size: 0.95rem;
+    }
+    [data-theme='light'] select.form-input option {
+      background-color: #ffffff !important;
+      color: #1f2937 !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation Bar -->
+  <nav style="position: sticky; top: 0; z-index: 1000; background: var(--nav-bg); backdrop-filter: blur(16px); border-bottom: 1px solid var(--glass-border); padding: 16px 0;">
+    <div class="container" style="display: flex; align-items: center; justify-content: space-between;">
+      <a href="#" onclick="showSection('hero'); return false;" style="display: flex; align-items: center; gap: 10px;">
+        <span style="font-size: 1.8rem;">🎉</span>
+        <span class="text-gradient" style="font-size: 1.6rem; font-weight: 800;">EventCraft</span>
+      </a>
+      <div style="display: flex; align-items: center; gap: 20px;">
+        <a href="#" onclick="showSection('hero'); return false;" style="font-weight: 600;">Home</a>
+        <a href="#" onclick="showSection('events'); return false;" style="font-weight: 600;">Events</a>
+        <a href="#" onclick="showSection('portfolio'); return false;" style="font-weight: 600;">Previous Work</a>
+        <a href="#" onclick="showSection('whyus'); return false;" style="font-weight: 600;">Why Us</a>
+        <a href="#" onclick="showSection('services'); return false;" style="font-weight: 600;">Services</a>
+        <a href="#" onclick="showSection('packages'); return false;" style="font-weight: 600;">Packages</a>
+        <a href="#" onclick="showSection('about'); return false;" style="font-weight: 600;">About Us</a>
+        <button id="admin-nav-btn" onclick="accessAdminPortal()" class="btn btn-gold btn-sm">🔒 Admin Portal</button>
+        <button id="user-btn" onclick="openLoginModal()" class="btn btn-primary btn-sm">Login / Sign Up</button>
+        <button onclick="toggleTheme()" style="background: none; border: none; cursor: pointer; font-size: 1.3rem;" title="Toggle Theme">☀️</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" style="min-height: 85vh; display: flex; align-items: center; justify-content: center; background-image: linear-gradient(to bottom, rgba(10,14,26,0.6), rgba(10,14,26,0.95)), url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80'); background-size: cover; background-position: center; text-align: center; padding: 60px 24px;">
+    <div class="container">
+      <span class="badge badge-gold" style="margin-bottom: 18px;">✨ Premier Event Planning & Management</span>
+      <h1 style="font-size: 3.8rem; line-height: 1.15; margin-bottom: 20px;">
+        Creating <span class="text-gradient">Unforgettable</span> Memories
+      </h1>
+      <p style="font-size: 1.3rem; color: var(--text-muted); max-width: 680px; margin: 0 auto 36px auto;">
+        We Plan Your Events Like Our Own. From royal weddings to high-octane corporate galas, birthdays & college fests.
+      </p>
+      <div style="display: flex; gap: 16px; justify-content: center;">
+        <button onclick="openBookingModal()" class="btn btn-primary btn-lg">📅 Book Now</button>
+        <button onclick="showSection('portfolio')" class="btn btn-secondary btn-lg">📸 Previous Work</button>
+        <button onclick="showSection('events')" class="btn btn-secondary btn-lg">🔍 Explore Events</button>
+      </div>
+      <div style="margin-top: 50px; font-size: 2rem; animation: bounce 2s infinite;">👇</div>
+    </div>
+  </section>
+
+  <!-- Previous Work Portfolio Gallery Section -->
+  <section id="portfolio" class="section-padding" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-title">
+        <span class="badge badge-gold" style="margin-bottom: 10px;">✨ Real Client Event Showcase</span>
+        <h2>Our <span class="text-gradient">Previous Work & Portfolio</span></h2>
+        <p>Browse authentic photos from our past 700+ executed events categorized across all 8 event types.</p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="portfolio-filters" style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 40px;">
+        <button onclick="filterPortfolio('All')" class="btn btn-gold btn-sm p-filter-btn active">All Work</button>
+        <button onclick="filterPortfolio('Wedding')" class="btn btn-secondary btn-sm p-filter-btn">💒 Wedding</button>
+        <button onclick="filterPortfolio('College Fest')" class="btn btn-secondary btn-sm p-filter-btn">🎪 College Fest</button>
+        <button onclick="filterPortfolio('Corporate Event')" class="btn btn-secondary btn-sm p-filter-btn">💼 Corporate Event</button>
+        <button onclick="filterPortfolio('Engagement')" class="btn btn-secondary btn-sm p-filter-btn">💍 Engagement</button>
+        <button onclick="filterPortfolio('Birthday Party')" class="btn btn-secondary btn-sm p-filter-btn">🎂 Birthday Party</button>
+        <button onclick="filterPortfolio('Baby Shower')" class="btn btn-secondary btn-sm p-filter-btn">🍼 Baby Shower</button>
+        <button onclick="filterPortfolio('House Warming')" class="btn btn-secondary btn-sm p-filter-btn">🪔 House Warming</button>
+        <button onclick="filterPortfolio('Anniversary')" class="btn btn-secondary btn-sm p-filter-btn">❤️ Anniversary</button>
+      </div>
+
+      <!-- Portfolio Photo Grid -->
+      <div id="portfolio-grid" class="grid grid-cols-3"></div>
+    </div>
+  </section>
+
+  <!-- Lightbox Photo Viewer Modal -->
+  <div id="lightbox-modal" class="modal-overlay">
+    <div class="glass-card" style="padding: 24px; max-width: 800px; width: 95%; position: relative; text-align: center;">
+      <button onclick="closeModal('lightbox-modal')" style="position: absolute; top: 16px; right: 16px; background: none; border: none; color: var(--text-main); font-size: 1.6rem; cursor: pointer; z-index: 10;">✕</button>
+      <img id="lightbox-img" src="" style="width: 100%; max-height: 70vh; object-fit: contain; border-radius: 12px; margin-bottom: 16px;" />
+      <h3 id="lightbox-title" class="text-gold" style="margin-bottom: 4px;"></h3>
+      <p id="lightbox-desc" style="color: var(--text-muted); font-size: 0.92rem;"></p>
+    </div>
+  </div>
+
+  <!-- Real Admin Dashboard Section (Restricted Access) -->
+  <section id="admin-portal" class="section-padding" style="display: none;">
+    <div class="container">
+      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; background: var(--bg-glass); padding: 20px 30px; border-radius: 16px; border: 1px solid var(--glass-border);">
+        <div>
+          <span class="badge badge-gold" style="margin-bottom: 6px;">⚡ Authorized Event Manager Operations</span>
+          <h2>Admin Control <span class="text-gradient">Center</span></h2>
+        </div>
+        <button onclick="logoutAdmin()" class="btn btn-danger btn-sm">🚪 Logout Admin</button>
+      </div>
+
+      <!-- Real Dynamic Analytics Counter -->
+      <div class="grid grid-cols-4" style="margin-bottom: 40px;">
+        <div class="glass-card" style="padding: 24px; text-align: center;">
+          <h4 style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 8px;">Real Confirmed Revenue</h4>
+          <p id="admin-revenue" class="text-gold" style="font-size: 2.2rem; font-weight: 800;">₹0</p>
+        </div>
+        <div class="glass-card" style="padding: 24px; text-align: center;">
+          <h4 style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 8px;">Total Bookings</h4>
+          <p id="admin-total" style="font-size: 2.2rem; font-weight: 800;">0</p>
+        </div>
+        <div class="glass-card" style="padding: 24px; text-align: center;">
+          <h4 style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 8px;">Confirmed</h4>
+          <p id="admin-confirmed" style="font-size: 2.2rem; font-weight: 800; color: #10b981;">0</p>
+        </div>
+        <div class="glass-card" style="padding: 24px; text-align: center;">
+          <h4 style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 8px;">Pending Review</h4>
+          <p id="admin-pending" style="font-size: 2.2rem; font-weight: 800; color: #f59e0b;">0</p>
+        </div>
+      </div>
+
+      <!-- Admin Portfolio Upload Desk (Admin Only Feature) -->
+      <div class="glass-card" style="padding: 36px; margin-bottom: 40px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+          <div>
+            <span class="badge badge-gold" style="margin-bottom: 6px;">🔒 Admin Exclusive Publishing</span>
+            <h3 style="font-size: 1.5rem;">Add New Event Photo & Details to Previous Work</h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Upload new event photos and specify event category to immediately publish to public Previous Work section.</p>
+          </div>
+        </div>
+
+        <form onsubmit="handleAdminAddPortfolio(event)">
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px;">
+            <div>
+              <label style="display: block; font-size: 0.85rem; margin-bottom: 4px;">Event Title *</label>
+              <input id="ap-title" required placeholder="e.g. Royal Leela Palace Reception" class="form-input" />
+            </div>
+            <div>
+              <label style="display: block; font-size: 0.85rem; margin-bottom: 4px;">Event Category *</label>
+              <select id="ap-category" class="form-input">
+                <option value="Wedding">💒 Wedding</option>
+                <option value="Birthday Party">🎂 Birthday Party</option>
+                <option value="Engagement">💍 Engagement Ceremony</option>
+                <option value="Baby Shower">🍼 Baby Shower</option>
+                <option value="House Warming">🪔 House Warming</option>
+                <option value="Corporate Event">💼 Corporate Event</option>
+                <option value="Anniversary">❤️ Anniversary</option>
+                <option value="College Fest">🎪 College Fest</option>
+              </select>
+            </div>
+            <div>
+              <label style="display: block; font-size: 0.85rem; margin-bottom: 4px;">Venue & City *</label>
+              <input id="ap-location" required placeholder="e.g. Leela Palace, Bengaluru" class="form-input" />
+            </div>
+            <div>
+              <label style="display: block; font-size: 0.85rem; margin-bottom: 4px;">Event Month & Year *</label>
+              <input id="ap-date" required placeholder="e.g. July 2026" class="form-input" />
+            </div>
+            <div style="grid-column: span 2;">
+              <label style="display: block; font-size: 0.85rem; margin-bottom: 4px;">Photo Image Link / File URL *</label>
+              <input id="ap-img" required placeholder="e.g. assets/gallery/mandap_wedding_ritual.jpg or https://images.unsplash.com/..." class="form-input" />
+            </div>
+          </div>
+          <div style="margin-bottom: 20px;">
+            <label style="display: block; font-size: 0.85rem; margin-bottom: 4px;">Event Description / Highlights</label>
+            <textarea id="ap-desc" rows="2" placeholder="e.g. Grand 500-guest outdoor mandap with royal floral canopy and live Shehnai orchestra." class="form-input"></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold btn-lg">➕ Publish to Public Previous Work Portfolio</button>
+        </form>
+      </div>
+
+      <!-- Admin Portfolio Delete & Manage Table -->
+      <div class="glass-card" style="padding: 32px; margin-bottom: 40px; overflow-x: auto;">
+        <h3 style="margin-bottom: 8px;">Manage & Delete Previous Work Portfolio Items</h3>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">Delete obsolete or unwanted previous work photos directly from the public website gallery.</p>
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem;">
+          <thead>
+            <tr style="border-bottom: 1px solid var(--glass-border); color: var(--accent-gold);">
+              <th style="padding: 12px;">Photo Preview</th>
+              <th style="padding: 12px;">Event Title</th>
+              <th style="padding: 12px;">Category</th>
+              <th style="padding: 12px;">Venue & Date</th>
+              <th style="padding: 12px; text-align: center;">Admin Action</th>
+            </tr>
+          </thead>
+          <tbody id="admin-portfolio-tbody"></tbody>
+        </table>
+      </div>
+
+      <!-- Quick Link to Django Superuser Admin -->
+      <div style="display: flex; gap: 16px; margin-bottom: 36px; justify-content: center;">
+        <a href="http://127.0.0.1:8000/admin/" target="_blank" class="btn btn-gold btn-lg">
+          ⚙️ Open Django Database Admin →
+        </a>
+        <button onclick="showSection('hero')" class="btn btn-secondary btn-lg">Back to Website</button>
+      </div>
+
+      <!-- Live Interactive Bookings Table -->
+      <div class="glass-card" style="padding: 32px; overflow-x: auto;">
+        <h3 style="margin-bottom: 20px;">Real-Life Detailed Customer Bookings Desk</h3>
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem;">
+          <thead>
+            <tr style="border-bottom: 1px solid var(--glass-border); color: var(--accent-gold);">
+              <th style="padding: 12px;">Booking ID</th>
+              <th style="padding: 12px;">Customer Details</th>
+              <th style="padding: 12px;">Event & Package</th>
+              <th style="padding: 12px;">Venue & Date</th>
+              <th style="padding: 12px;">Guests</th>
+              <th style="padding: 12px;">Budget</th>
+              <th style="padding: 12px;">Current Status</th>
+              <th style="padding: 12px; text-align: center;">Manage Action</th>
+            </tr>
+          </thead>
+          <tbody id="admin-bookings-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Login Auth Modal (Security Barrier) -->
+  <div id="admin-login-modal" class="modal-overlay">
+    <div class="glass-card" style="padding: 36px; max-width: 440px; width: 90%; position: relative;">
+      <button onclick="closeModal('admin-login-modal')" style="position: absolute; top: 16px; right: 16px; background: none; border: none; color: var(--text-main); font-size: 1.4rem; cursor: pointer;">✕</button>
+      <div style="text-align: center; margin-bottom: 20px;">
+        <span class="badge badge-gold" style="margin-bottom: 8px;">🔒 Restricted Portal</span>
+        <h2>Admin Authentication</h2>
+        <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 4px;">Enter admin login credentials to access the manager dashboard.</p>
+      </div>
+      <form onsubmit="handleAdminLoginSubmit(event)">
+        <div style="margin-bottom: 14px;">
+          <label style="display: block; font-size: 0.85rem; margin-bottom: 4px;">Admin Email *</label>
+          <input id="al-email" required type="email" value="admin@eventcraft.com" class="form-input" />
+        </div>
+        <div style="margin-bottom: 20px;">
+          <label style="display: block; font-size: 0.85rem; margin-bottom: 4px;">Admin Password *</label>
+          <input id="al-pass" required type="password" value="admin123" class="form-input" />
+        </div>
+        <button type="submit" class="btn btn-gold" style="width: 100%;">Unlock Admin Dashboard →</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Detailed Booking View Modal for Admin -->
+  <div id="admin-detail-modal" class="modal-overlay">
+    <div class="glass-card" style="padding: 36px; max-width: 640px; width: 90%; position: relative;">
+      <button onclick="closeModal('admin-detail-modal')" style="position: absolute; top: 16px; right: 16px; background: none; border: none; color: var(--text-main); font-size: 1.4rem; cursor: pointer;">✕</button>
+      <div id="admin-detail-body"></div>
+    </div>
+  </div>
+
+  <!-- Why Choose Us -->
+  <section id="whyus" class="section-padding">
+    <div class="container">
+      <div class="section-title">
+        <h2>Why <span class="text-gradient">Choose Us</span></h2>
+        <p>Click on any feature card below to read our standard guarantees and client benefits.</p>
+      </div>
+      <div id="whyus-grid" class="grid grid-cols-4"></div>
+    </div>
+  </section>
+
+  <!-- Why Us Details Section (Dynamic Navigation) -->
+  <section id="whyus-details" class="section-padding" style="display: none;">
+    <div class="container">
+      <button onclick="showSection('whyus')" class="btn btn-secondary btn-sm" style="margin-bottom: 24px;">← Back to Why Choose Us</button>
+      <div id="whyus-details-card" class="glass-card" style="padding: 40px;"></div>
+    </div>
+  </section>
+
+  <!-- Our Events Grid -->
+  <section id="events" class="section-padding" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our <span class="text-gradient">Events</span></h2>
+        <p>Explore our 8 specialized event management categories designed to turn your moments into magic.</p>
+      </div>
+      <div id="events-grid" class="grid grid-cols-4"></div>
+    </div>
+  </section>
+
+  <!-- Event Details Section (Dynamic Navigation) -->
+  <section id="event-details" class="section-padding" style="display: none;">
+    <div class="container">
+      <button onclick="showSection('events')" class="btn btn-secondary btn-sm" style="margin-bottom: 24px;">← Back to Events</button>
+      <div id="event-details-card" class="glass-card" style="padding: 40px;"></div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="section-padding">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Dedicated <span class="text-gradient">Services (15 Services)</span></h2>
+        <p>Click on any service card below to view its full details, features list & pricing estimates.</p>
+      </div>
+      <div id="services-grid" class="grid grid-cols-3"></div>
+    </div>
+  </section>
+
+  <!-- Service Details Section (Dynamic Navigation) -->
+  <section id="service-details" class="section-padding" style="display: none;">
+    <div class="container">
+      <button onclick="showSection('services')" class="btn btn-secondary btn-sm" style="margin-bottom: 24px;">← Back to Services</button>
+      <div id="service-details-card" class="glass-card" style="padding: 40px;"></div>
+    </div>
+  </section>
+
+  <!-- Packages Section -->
+  <section id="packages" class="section-padding" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-title">
+        <h2>Event <span class="text-gradient">Packages</span></h2>
+        <p>Click on any tier package below to explore full itemized breakdowns & features.</p>
+      </div>
+      <div id="packages-grid" class="grid grid-cols-3"></div>
+    </div>
+  </section>
+
+  <!-- Package Details Section (Dynamic Navigation) -->
+  <section id="package-details" class="section-padding" style="display: none;">
+    <div class="container">
+      <button onclick="showSection('packages')" class="btn btn-secondary btn-sm" style="margin-bottom: 24px;">← Back to Packages</button>
+      <div id="package-details-card" class="glass-card" style="padding: 40px;"></div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section-padding">
+    <div class="container">
+      <div class="section-title">
+        <h2>About <span class="text-gradient">EventCraft</span></h2>
+        <p>Creating unforgettable celebrations with passion and perfection since 2016.</p>
+      </div>
+      <div class="grid grid-cols-4" style="text-align: center;">
+        <div class="glass-card" style="padding: 30px;"><h3 class="text-gradient" style="font-size: 2.5rem;">1000+</h3><p>Happy Clients</p></div>
+        <div class="glass-card" style="padding: 30px;"><h3 class="text-gradient" style="font-size: 2.5rem;">700+</h3><p>Events Completed</p></div>
+        <div class="glass-card" style="padding: 30px;"><h3 class="text-gradient" style="font-size: 2.5rem;">50+</h3><p>Staff Members</p></div>
+        <div class="glass-card" style="padding: 30px;"><h3 class="text-gradient" style="font-size: 2.5rem;">10+</h3><p>Years Experience</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="background: var(--bg-secondary); border-top: 1px solid var(--glass-border); padding: 50px 0 24px 0; text-align: center; color: var(--text-muted);">
+    <div class="container">
+      <div style="display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 16px;">
+        <span style="font-size: 1.8rem;">🎉</span>
+        <span class="text-gradient" style="font-size: 1.5rem; font-weight: 800;">EventCraft</span>
+      </div>
+      <p style="margin-bottom: 20px; font-size: 0.95rem;">We plan your events like our own. All rights reserved © 2026 EventCraft Management Inc.</p>
+    </div>
+  </footer>
+
+  <!-- Detailed Customer Booking Form Modal -->
+  <div id="booking-modal" class="modal-overlay">
+    <div class="glass-card" style="padding: 36px; max-width: 720px; width: 95%; max-height: 90vh; overflow-y: auto; position: relative;">
+      <button onclick="closeModal('booking-modal')" style="position: absolute; top: 16px; right: 16px; background: none; border: none; color: var(--text-main); font-size: 1.4rem; cursor: pointer;">✕</button>
+      <div id="booking-modal-body">
+        <h2 style="margin-bottom: 6px; text-align: center;">Reserve Your Event</h2>
+        <p style="text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px;">Provide your event & contact details to generate an instant booking estimate.</p>
+        
+        <form onsubmit="handleBookingSubmit(event)">
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 16px;">
+            <div>
+              <label style="display: block; font-size: 0.85rem; margin-bottom: 4px;">Full Name *</label>
+              <input id="b-name" required placeholder="e.g. Rahul Sharma" class="form-input" />
+            </div>
+            <div>
+              <label style="display: block; font-size: 0.85rem; margin-bottom: 4px;">Email Address *</label>
+              <input id="b-email" type="email" required placeholder="rahul@example.com" class="form-input" />
+            </div>
+            <div>
+              <label style="display: block; font-size: 0.85rem; margin-bottom: 4px;">Mobile Phone Number *</label>
+              <input id="b-phone" required placeholder="+91 98765 43210" class="form-input" />
+            </div>
+            <div>
+              <label style="display: block; font-size: 0.85rem; margin-bottom: 4px;">Event Category *</label>
+              <select id="b-event-type" class="form-input">
+                <option value="Birthday Party">🎂 Magical Birthday Party</option>
+                <option value="Wedding">💒 Grand Royal Wedding</option>
+                <option value="Engagement">💍 Engagement Ceremony</option>
+                <option value="Baby Shower">🍼 Adorable Baby Shower</option>
+                <option value="House Warming">🪔 Traditional House Warming</option>
+                <option value="Corporate Event">💼 Corporate Summit & Gala</option>
+                <option value="Anniversary">❤️ Golden Anniversary Gala</option>
+                <option value="College Fest">🎪 Campus College Fest</option>
+              </select>
+            </div>
+            <div>
+              <label style="display: block; font-size: 0.85rem; margin-bottom: 4px;">Package Tier *</label>
+              <select id="b-package" class="form-input">
+                <option value="Gold Package">⭐ Gold Package (Most Popular)</option>
+                <option value="Silver Package">🥈 Silver Package</option>
+                <option value="Platinum Package">👑 Platinum Luxury Package</option>
+              </select>
+            </div>
+            <div>
+              <label style="display: block; font-size: 0.85rem; margin-bottom: 4px;">Venue Name & City *</label>
+              <input id="b-venue" required placeholder="e.g. Taj Palace, Mumbai" class="form-input" />
+            </div>
+            <div>
+              <label style="display: block; font-size: 0.85rem; margin-bottom: 4px;">Event Date *</label>
+              <input id="b-date" required type="date" class="form-input" />
+            </div>
+            <div>
+              <label style="display: block; font-size: 0.85rem; margin-bottom: 4px;">Event Timing *</label>
+              <input id="b-time" required type="text" placeholder="e.g. Evening (18:00 - 23:00)" class="form-input" />
+            </div>
+            <div>
+              <label style="display: block; font-size: 0.85rem; margin-bottom: 4px;">Expected Guest Count</label>
+              <input id="b-guests" type="number" placeholder="e.g. 250" class="form-input" />
+            </div>
+            <div>
+              <label style="display: block; font-size: 0.85rem; margin-bottom: 4px;">Budget Range (₹)</label>
+              <input id="b-budget" type="number" placeholder="e.g. 65000" class="form-input" />
+            </div>
+          </div>
+
+          <div style="margin-bottom: 16px;">
+            <label style="display: block; font-size: 0.85rem; margin-bottom: 4px;">Full Address / Location Details</label>
+            <input id="b-address" placeholder="123 Park Avenue, MG Road, Bengaluru, KA" class="form-input" />
+          </div>
+
+          <div style="margin-bottom: 16px;">
+            <label style="display: block; font-size: 0.85rem; margin-bottom: 4px;">Special Requirements / Theme Instructions</label>
+            <textarea id="b-req" rows="3" placeholder="e.g. Require floral entrance arch, live DJ setup, and vegetarian food counter." class="form-input"></textarea>
+          </div>
+
+          <div style="margin-bottom: 20px;">
+            <label style="display: block; font-size: 0.85rem; margin-bottom: 4px;">Upload Inspiration Image Link (Optional)</label>
+            <input id="b-img" placeholder="https://images.unsplash.com/photo-1519741497674-611481863552" class="form-input" />
+          </div>
+
+          <button type="submit" class="btn btn-gold btn-lg" style="width: 100%;">Submit Reservation Request →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Login Modal -->
+  <div id="login-modal" class="modal-overlay">
+    <div class="glass-card" style="padding: 36px; max-width: 440px; width: 90%; position: relative;">
+      <button onclick="closeModal('login-modal')" style="position: absolute; top: 16px; right: 16px; background: none; border: none; color: var(--text-main); font-size: 1.4rem; cursor: pointer;">✕</button>
+      <h2 style="margin-bottom: 20px; text-align: center;">Welcome Back</h2>
+      <form onsubmit="handleLoginSubmit(event)">
+        <div style="margin-bottom: 14px;">
+          <label style="display: block; font-size: 0.85rem; margin-bottom: 4px;">Email</label>
+          <input id="l-email" required type="email" value="john@example.com" class="form-input" />
+        </div>
+        <div style="margin-bottom: 20px;">
+          <label style="display: block; font-size: 0.85rem; margin-bottom: 4px;">Password</label>
+          <input id="l-pass" required type="password" value="user123" class="form-input" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // State management for Admin Authentication
+    let isAdminLoggedIn = false;
+
+    function accessAdminPortal() {
+      if (isAdminLoggedIn) {
+        showSection('admin-portal');
+      } else {
+        document.getElementById('admin-login-modal').classList.add('active');
+      }
+    }
+
+    function handleAdminLoginSubmit(ev) {
+      ev.preventDefault();
+      const email = document.getElementById('al-email').value;
+      const pass = document.getElementById('al-pass').value;
+
+      if (email === 'admin@eventcraft.com' && pass === 'admin123') {
+        isAdminLoggedIn = true;
+        closeModal('admin-login-modal');
+        document.getElementById('admin-nav-btn').innerHTML = '⚡ Admin Dashboard';
+        showSection('admin-portal');
+      } else {
+        alert('❌ Access Denied: Invalid Admin Credentials! Only authorized event managers can access this portal.');
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      document.getElementById('admin-nav-btn').innerHTML = '🔒 Admin Portal';
+      alert('🚪 You have logged out of the Admin Portal.');
+      showSection('hero');
+    }
+
+    // Previous Work Portfolio Data incorporating uploaded real event photos
+    let PORTFOLIO_DATA = [
+      {
+        id: "p1",
+        title: "IIT TechFest Mega Concert Night",
+        category: "College Fest",
+        img: "assets/gallery/college_fest_confetti.jpg",
+        location: "IIT Campus Stadium, Mumbai",
+        date: "March 2026",
+        desc: "High-octane concert stage with CO2 jet cannons, laser lighting, and money confetti drops for 10,000+ students."
+      },
+      {
+        id: "p2",
+        title: "Pooja & Vikram's Royal Mandap Ritual",
+        category: "Wedding",
+        img: "assets/gallery/mandap_wedding_ritual.jpg",
+        location: "Jaipur Palace Lawns, Rajasthan",
+        date: "December 2025",
+        desc: "Traditional Vedic outdoor mandap decorated with pink & gold draping under a open sky canopy with Ganesha backdrop."
+      },
+      {
+        id: "p3",
+        title: "Royal Grand Indoor Reception Stage",
+        category: "Wedding",
+        img: "assets/gallery/grand_wedding_stage.jpg",
+        location: "Grand Hyatt Ballroom, Delhi",
+        date: "January 2026",
+        desc: "Bespoke floral arches with red velvet sofa, mirror pillars, crystal chandeliers & warm ambient illumination."
+      },
+      {
+        id: "p4",
+        title: "Infosys Leadership Summit Gala",
+        category: "Corporate Event",
+        img: "assets/gallery/corporate_gala_dining.jpg",
+        location: "Convention Center, Bengaluru",
+        date: "February 2026",
+        desc: "Mood-lit VIP dining tables featuring magenta spotlighting, artisanal floral centerpieces, and candlelit ambiance."
+      },
+      {
+        id: "p5",
+        title: "Ananya & Rohan's Garden Gazebo Ceremony",
+        category: "Engagement",
+        img: "assets/gallery/garden_gazebo_ceremony.jpg",
+        location: "Orchid Lawns, Pune",
+        date: "November 2025",
+        desc: "Classic white garden gazebo framed with orange & cream floral vines, red carpet aisle, and elegant chair draping."
+      },
+      {
+        id: "p6",
+        title: "Aarav's 1st Superhero Birthday Extravaganza",
+        category: "Birthday Party",
+        img: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80",
+        location: "Taj President Banquets, Mumbai",
+        date: "April 2026",
+        desc: "Pastel balloon arches, cartoon character mascots, 3D photo booths, and interactive magic shows."
+      },
+      {
+        id: "p7",
+        title: "Pastel Dreams Baby Shower",
+        category: "Baby Shower",
+        img: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=800&q=80",
+        location: "JW Marriott Villa, Bengaluru",
+        date: "May 2026",
+        desc: "Soft pink & blue cloud balloons, custom dessert tables, gender prediction games & return gift favor boxes."
+      },
+      {
+        id: "p8",
+        title: "Sharma Family House Warming Ceremony",
+        category: "House Warming",
+        img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
+        location: "Jubilee Hills Villa, Hyderabad",
+        date: "June 2026",
+        desc: "Traditional marigold flower garlands, sacred havan mandap setup, and authentic banana leaf traditional lunch."
+      }
+    ];
+
+    function renderPortfolio(categoryFilter = 'All') {
+      const container = document.getElementById('portfolio-grid');
+      const filtered = categoryFilter === 'All' ? PORTFOLIO_DATA : PORTFOLIO_DATA.filter(x => x.category === categoryFilter);
+
+      container.innerHTML = filtered.map(item => `
+        <div class="glass-card" style="overflow: hidden; cursor: pointer;" onclick="openLightbox('${item.img}', '${item.title}', '${item.desc}')">
+          <div style="position: relative; overflow: hidden;">
+            <img src="${item.img}" alt="${item.title}" style="width: 100%; height: 240px; object-fit: cover; transition: transform 0.4s ease;" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1.0)'" />
+            <span class="badge badge-gold" style="position: absolute; top: 12px; right: 12px; backdrop-filter: blur(8px);">${item.category}</span>
+          </div>
+          <div style="padding: 20px;">
+            <h3 style="font-size: 1.1rem; margin-bottom: 6px;">${item.title}</h3>
+            <p style="color: var(--text-muted); font-size: 0.82rem; margin-bottom: 10px;">📍 ${item.location} • 📅 ${item.date}</p>
+            <p style="color: var(--text-muted); font-size: 0.88rem; line-height: 1.5; margin-bottom: 14px;">${item.desc}</p>
+            <button class="btn btn-secondary btn-sm" style="width: 100%;">View High-Res Photo</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterPortfolio(cat) {
+      document.querySelectorAll('.p-filter-btn').forEach(btn => {
+        if (btn.innerText.includes(cat)) {
+          btn.className = 'btn btn-gold btn-sm p-filter-btn active';
+        } else {
+          btn.className = 'btn btn-secondary btn-sm p-filter-btn';
+        }
+      });
+      renderPortfolio(cat);
+    }
+
+    function openLightbox(imgSrc, title, desc) {
+      document.getElementById('lightbox-img').src = imgSrc;
+      document.getElementById('lightbox-title').innerText = title;
+      document.getElementById('lightbox-desc').innerText = desc;
+      document.getElementById('lightbox-modal').classList.add('active');
+    }
+
+    function handleAdminAddPortfolio(ev) {
+      ev.preventDefault();
+      if (!isAdminLoggedIn) {
+        alert('❌ Unauthorized: You must be logged in as Admin!');
+        return;
+      }
+      const title = document.getElementById('ap-title').value;
+      const category = document.getElementById('ap-category').value;
+      const location = document.getElementById('ap-location').value;
+      const date = document.getElementById('ap-date').value;
+      const img = document.getElementById('ap-img').value;
+      const desc = document.getElementById('ap-desc').value;
+
+      const newId = `p${PORTFOLIO_DATA.length + 1}`;
+      PORTFOLIO_DATA.unshift({
+        id: newId,
+        title: title,
+        category: category,
+        img: img,
+        location: location,
+        date: date,
+        desc: desc || "Professional event setup executed by EventCraft."
+      });
+
+      alert(`✨ Event "${title}" published successfully to Previous Work under ${category}!`);
+      renderPortfolio();
+      renderAdminPortfolioTable();
+      showSection('portfolio');
+    }
+
+    function deletePortfolioItem(id) {
+      if (!isAdminLoggedIn) {
+        alert('❌ Unauthorized: Only admins can delete items!');
+        return;
+      }
+      const item = PORTFOLIO_DATA.find(x => x.id === id);
+      if (item && confirm(`Are you sure you want to delete "${item.title}" from Previous Work portfolio?`)) {
+        PORTFOLIO_DATA = PORTFOLIO_DATA.filter(x => x.id !== id);
+        renderPortfolio();
+        renderAdminPortfolioTable();
+      }
+    }
+
+    function renderAdminPortfolioTable() {
+      const tbody = document.getElementById('admin-portfolio-tbody');
+      if (!tbody) return;
+
+      tbody.innerHTML = PORTFOLIO_DATA.map(item => `
+        <tr style="border-bottom: 1px solid var(--glass-border);">
+          <td style="padding: 10px;">
+            <img src="${item.img}" alt="${item.title}" style="width: 60px; height: 44px; object-fit: cover; border-radius: 6px;" />
+          </td>
+          <td style="padding: 10px; font-weight: 600;">${item.title}</td>
+          <td style="padding: 10px;"><span class="badge badge-gold">${item.category}</span></td>
+          <td style="padding: 10px; color: var(--text-muted); font-size: 0.85rem;">${item.location} (${item.date})</td>
+          <td style="padding: 10px; text-align: center;">
+            <button class="btn btn-danger btn-sm" onclick="deletePortfolioItem('${item.id}')">🗑️ Delete Work</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Real Stateful Admin Bookings List (Starts with 0 confirmed revenue)
+    let adminBookings = [
+      { id: "EVT-2026-89A1", customer: "Pooja Sharma", phone: "+91 9876543210", email: "pooja@example.com", address: "Plot 42, Civil Lines, Jaipur", event: "Wedding", package: "Platinum Package", date: "2026-08-20", time: "Evening 19:00", venue: "Royal Palace Lawns, Jaipur", guests: 350, budget: 150000, status: "Pending", req: "Require royal floral mandap, phoolon ki chaadar entrance, and continental catering.", img: "assets/gallery/mandap_wedding_ritual.jpg" },
+      { id: "EVT-2026-34F2", customer: "Vikram Rao", phone: "+91 9876500000", email: "vikram@example.com", address: "MG Road Tech Park, Bengaluru", event: "Corporate Event", package: "Gold Package", date: "2026-09-15", time: "Morning 09:00", venue: "Convention Center, Bengaluru", guests: 200, budget: 50000, status: "Pending", req: "Dual 4K LED screen video walls, VIP barista coffee counter & high speed WiFi.", img: "assets/gallery/corporate_gala_dining.jpg" },
+      { id: "EVT-2026-71C9", customer: "Aarav Malhotra", phone: "+91 9812345678", email: "aarav@example.com", address: "Juhu Beach Road, Mumbai", event: "Birthday Party", package: "Silver Package", date: "2026-08-05", time: "Evening 17:00", venue: "The Orchid Banquets, Mumbai", guests: 80, budget: 25000, status: "Pending", req: "Superhero cartoon mascot appearance, balloon arches & chocolate fountain.", img: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80" }
+    ];
+
+    function renderAdminDashboard() {
+      if (!isAdminLoggedIn) return;
+
+      const tbody = document.getElementById('admin-bookings-tbody');
+      
+      const confirmedCount = adminBookings.filter(x => x.status === 'Confirmed').length;
+      const pendingCount = adminBookings.filter(x => x.status === 'Pending').length;
+      const confirmedRevenue = adminBookings.filter(x => x.status === 'Confirmed').reduce((sum, x) => sum + x.budget, 0);
+
+      document.getElementById('admin-revenue').innerText = `₹${confirmedRevenue.toLocaleString('en-IN')}`;
+      document.getElementById('admin-total').innerText = adminBookings.length;
+      document.getElementById('admin-confirmed').innerText = confirmedCount;
+      document.getElementById('admin-pending').innerText = pendingCount;
+
+      tbody.innerHTML = adminBookings.map(b => {
+        let badgeClass = "badge-gold";
+        if (b.status === 'Confirmed') badgeClass = "badge-green";
+        if (b.status === 'Completed') badgeClass = "badge-blue";
+        if (b.status === 'Cancelled') badgeClass = "badge-red";
+
+        return `
+          <tr style="border-bottom: 1px solid var(--glass-border);">
+            <td style="padding: 12px; font-weight: 700;">${b.id}</td>
+            <td style="padding: 12px;">
+              <div style="font-weight: 600;">${b.customer}</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">${b.phone}</div>
+              <div style="font-size: 0.78rem; color: var(--text-muted);">${b.email}</div>
+            </td>
+            <td style="padding: 12px;">
+              <div style="font-weight: 600;">${b.event}</div>
+              <span class="badge" style="font-size: 0.7rem; margin-top: 4px;">${b.package}</span>
+            </td>
+            <td style="padding: 12px;">
+              <div>${b.venue}</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">${b.date} • ${b.time}</div>
+            </td>
+            <td style="padding: 12px;">${b.guests} Guests</td>
+            <td style="padding: 12px; font-weight: 700;" class="text-gold">₹${b.budget.toLocaleString('en-IN')}</td>
+            <td style="padding: 12px;"><span class="badge ${badgeClass}">${b.status}</span></td>
+            <td style="padding: 12px; text-align: center;">
+              <div style="display: flex; gap: 6px; justify-content: center; flex-wrap: wrap;">
+                ${b.status === 'Pending' ? `<button class="btn btn-success btn-sm" onclick="changeBookingStatus('${b.id}', 'Confirmed')">Approve ✓</button>` : ''}
+                ${b.status === 'Confirmed' ? `<button class="btn btn-secondary btn-sm" onclick="changeBookingStatus('${b.id}', 'Completed')">Complete ✓</button>` : ''}
+                <button class="btn btn-secondary btn-sm" onclick="viewBookingDetailsModal('${b.id}')">Details</button>
+                ${b.status !== 'Cancelled' ? `<button class="btn btn-danger btn-sm" onclick="changeBookingStatus('${b.id}', 'Cancelled')">Cancel ✕</button>` : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      renderAdminPortfolioTable();
+    }
+
+    function changeBookingStatus(bookingId, newStatus) {
+      if (!isAdminLoggedIn) return;
+      const b = adminBookings.find(x => x.id === bookingId);
+      if (b) {
+        b.status = newStatus;
+        renderAdminDashboard();
+      }
+    }
+
+    function viewBookingDetailsModal(bookingId) {
+      if (!isAdminLoggedIn) return;
+      const b = adminBookings.find(x => x.id === bookingId);
+      if (!b) return;
+
+      document.getElementById('admin-detail-body').innerHTML = `
+        <span class="badge badge-gold" style="margin-bottom: 12px;">Full Customer Inspection Sheet</span>
+        <h2 style="margin-bottom: 4px;">${b.customer}</h2>
+        <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.9rem;">Booking ID: <strong>${b.id}</strong></p>
+
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; font-size: 0.92rem; margin-bottom: 24px; background: var(--bg-glass); padding: 18px; border-radius: 12px; border: 1px solid var(--glass-border);">
+          <div><strong>Customer Email:</strong><br/><span style="color: var(--text-muted);">${b.email}</span></div>
+          <div><strong>Customer Phone:</strong><br/><span style="color: var(--text-muted);">${b.phone}</span></div>
+          <div><strong>Full Address:</strong><br/><span style="color: var(--text-muted);">${b.address || 'N/A'}</span></div>
+          <div><strong>Event Category:</strong><br/><span style="color: var(--text-muted);">${b.event}</span></div>
+          <div><strong>Selected Package:</strong><br/><span style="color: var(--text-muted);">${b.package}</span></div>
+          <div><strong>Venue Location:</strong><br/><span style="color: var(--text-muted);">${b.venue}</span></div>
+          <div><strong>Event Date & Time:</strong><br/><span style="color: var(--text-muted);">${b.date} (${b.time})</span></div>
+          <div><strong>Expected Guests:</strong><br/><span style="color: var(--text-muted);">${b.guests} Guests</span></div>
+          <div><strong>Estimated Budget:</strong><br/><span class="text-gold" style="font-weight: 700;">₹${b.budget.toLocaleString('en-IN')}</span></div>
+          <div><strong>Current Status:</strong><br/><span class="badge badge-gold">${b.status}</span></div>
+        </div>
+
+        <div style="margin-bottom: 20px;">
+          <strong>Special Customer Requirements:</strong>
+          <p style="color: var(--text-muted); font-style: italic; margin-top: 4px; background: var(--bg-glass); padding: 12px; border-radius: 8px;">"${b.req}"</p>
+        </div>
+
+        ${b.img ? `
+          <div style="margin-bottom: 24px;">
+            <strong>Customer Inspiration Visual:</strong><br/>
+            <img src="${b.img}" style="width: 100%; height: 180px; object-fit: cover; border-radius: 12px; margin-top: 8px;" />
+          </div>
+        ` : ''}
+
+        <div style="display: flex; gap: 10px;">
+          ${b.status === 'Pending' ? `<button class="btn btn-success btn-sm" style="flex: 1;" onclick="changeBookingStatus('${b.id}', 'Confirmed'); closeModal('admin-detail-modal');">Approve Booking</button>` : ''}
+          <button class="btn btn-secondary btn-sm" style="flex: 1;" onclick="closeModal('admin-detail-modal')">Close</button>
+        </div>
+      `;
+
+      document.getElementById('admin-detail-modal').classList.add('active');
+    }
+
+    // 8 Why Choose Us Detailed Data
+    const WHYUS_DATA = [
+      { id: "team", title: "Professional Team", icon: "👥", tagline: "Certified event directors, creative florists & logistics stylists.", desc: "Our team consists of over 50 top-tier event directors, creative floral architects, technical AV engineers, and hospitality managers with decades of combined experience across 700+ luxury events.", highlights: ["Certified Event Directors & Stylists", "Dedicated On-Site Coordination Staff", "Zero-Margin Execution Quality Guarantee", "Custom 3D Venue Blueprint Previews"] },
+      { id: "packages_why", title: "Affordable Packages", icon: "🏷️", tagline: "Transparent, itemized pricing without hidden fees or surprise surcharges.", desc: "We believe luxury celebrations should be accessible. Our itemized quotes provide complete financial clarity with customizable package tiers that fit every budget scale.", highlights: ["Itemized Budget Transparency", "No Hidden Surcharges or Taxes", "Customizable Tier Flexibility", "Flexible Partial Deposit Options"] },
+      { id: "customers", title: "1000+ Happy Customers", icon: "💖", tagline: "A decade of flawless weddings, galas, birthdays, and corporate events.", desc: "Since 2016, over 1,000 families and corporate leaders have trusted EventCraft to turn their special moments into extraordinary memories with glowing 5-star reviews.", highlights: ["99.4% Five-Star Rating Score", "Over 700 Events Successfully Delivered", "Trusted by Fortune 500 Corporate Brands", "Lifetime Relationship & Loyalty Perks"] },
+      { id: "managers", title: "Experienced Event Managers", icon: "⭐", tagline: "Dedicated senior event managers assigned to oversee your entire timeline.", desc: "You will be assigned a single point of contact senior event director who manages vendor scheduling, venue permissions, guest hospitality, and real-time execution.", highlights: ["Single Point of Contact Director", "Timeline & Schedule Management", "Vendor & Permission Licensing Handling", "Crisis Resolution & Emergency Backup Rigs"] },
+      { id: "decor_why", title: "Premium Decoration", icon: "✨", tagline: "Custom theme backdrops, imported flower arches, crystal chandeliers & drapes.", desc: "Our design studio creates bespoke visual experiences using fresh imported Dutch roses, silk drapes, neon signage, royal mandaps, and dynamic LED wash lighting.", highlights: ["Custom Theme Backdrops & Mandaps", "Imported Fresh Flower Installations", "Fairy Light Canopies & Neon Accenting", "Luxury Furniture & Velvet Lounges"] },
+      { id: "catering_why", title: "Quality Catering", icon: "🍷", tagline: "5-star multi-cuisine buffets, traditional banana leaf feasts & live counters.", desc: "Our master culinary team serves mouth-watering North Indian, South Indian thalis, Continental, Pan-Asian, Italian, and live street food counters crafted with organic ingredients.", highlights: ["Multi-Cuisine Buffet Curation", "Interactive Live Food & Pasta Counters", "Artisanal Mocktail & Dessert Bars", "Strict 5-Star Hygiene & Safety Crew"] },
+      { id: "support", title: "24x7 Customer Support", icon: "📞", tagline: "Round-the-clock hotline & WhatsApp assistance throughout your event cycle.", desc: "Questions at 2 AM before your wedding? We are always reachable via phone, WhatsApp, or email to resolve queries and update arrangements instantly.", highlights: ["24x7 Hotline & WhatsApp Concierge", "Real-Time Booking Status Tracking", "Instant Response Guarantee", "On-Demand Emergency Adjustments"] },
+      { id: "booking_why", title: "Easy Online Booking", icon: "💻", tagline: "Instant venue reservation, digital contract signing & instant PDF invoices.", desc: "Reserve your date in less than 2 minutes through our secure digital portal. Receive instant booking confirmation IDs (EVT-2026-XXXX) and automated invoice receipts.", highlights: ["2-Minute Digital Reservation", "Instant Booking ID Generation", "Secure Payment Options (UPI, Card, COD)", "Automated Tax Invoice Receipts"] }
+    ];
+
+    // Packages Detailed Data
+    const PACKAGES_DATA = [
+      { id: "silver", tier: "Silver Package", price: "₹25,000", tagline: "Essential floral stage & buffet setup for small gatherings.", desc: "Designed for intimate birthdays, house warmings, and small ring ceremonies. Includes elegant ambient stage decor, classic buffet setup, photography, and audio playback.", details: [{ cat: "Decoration", item: "Standard Ambient Stage Floral Decor & Welcome Board" }, { cat: "Food Catering", item: "3-Course Buffet Menu (1 Starter, 2 Mains, 1 Dessert)" }, { cat: "Photography", item: "1 HD Senior Photographer (Digital Album Copy)" }, { cat: "Videography", item: "Highlights Teaser Video (10 Mins HD)" }, { cat: "Music / DJ", item: "Standard Audio Rigs & Curated Acoustic Playlist" }, { cat: "Return Gifts", item: "50 Standard Customized Gift Boxes" }] },
+      { id: "gold", tier: "Gold Package", price: "₹65,000", badge: "Most Popular", tagline: "Theme decor, 5-course menu, DJ & 4K video.", desc: "Our most requested package for grand birthdays, engagements, galas, and weddings. Includes customized theme stage backdrops, multi-cuisine live food counters, celebrity DJ setup, and 4K film.", details: [{ cat: "Decoration", item: "Theme Stage Decor with LED Arches & Flower Tunnels" }, { cat: "Food Catering", item: "5-Course Multi-Cuisine Buffet + Live Pasta/Chaat Counter" }, { cat: "Photography", item: "2 Senior Photographers + 360 Spin Photo Booth" }, { cat: "Videography", item: "Cinematic Teaser Trailer + 4K Full Length Feature Film" }, { cat: "Music / DJ", item: "Professional Live DJ Setup with Low-Lying Fog Machine" }, { cat: "Return Gifts", item: "100 Premium Keepsake Favor Boxes" }] },
+      { id: "platinum", tier: "Platinum Package", price: "₹1,50,000", tagline: "Royal VIP luxury with drone coverage, live stream & orchestra.", desc: "The ultimate luxury celebration tier for royal weddings, mega corporate summits, and concert fests. Features master floral mandap domes, 7-course VIP dining, aerial drone shoots, live orchestra, and live webcasts.", details: [{ cat: "Decoration", item: "Royal Designer Mandap/Stage, Drone Canopy & Custom Lighting" }, { cat: "Food Catering", item: "7-Course VIP Buffet with Continental & Traditional Tables" }, { cat: "Photography", item: "Master Photography Crew + 4K Drone Aerial Shots" }, { cat: "Videography", item: "4K Cinematic Film + Same Day Edit Teaser + HD Live Stream" }, { cat: "Music / DJ", item: "Live Concert Band Rigs, Celebrity DJ & Laser Lights" }, { cat: "Return Gifts", item: "200 Handcrafted Luxury Gift Hampers" }] }
+    ];
+
+    // 8 Core Events Data
+    const EVENTS_DATA = [
+      { id: 1, title: "Magical Birthday Party", category: "Birthday Party", price: 15000, img: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80", desc: "Unforgettable theme birthdays with cartoon mascots, balloon arches & games." },
+      { id: 2, title: "Grand Royal Wedding", category: "Wedding", price: 150000, img: "assets/gallery/mandap_wedding_ritual.jpg", desc: "Luxury wedding planning with royal mandaps, 4K cinematography & 5-star catering." },
+      { id: 3, title: "Elegant Engagement Ceremony", category: "Engagement", price: 35000, img: "assets/gallery/garden_gazebo_ceremony.jpg", desc: "Romantic ring ceremony setups with floral stages & ambient lighting." },
+      { id: 4, title: "Adorable Baby Shower", category: "Baby Shower", price: 20000, img: "https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=800&q=80", desc: "Pastel balloon decor, gender prediction games & custom gift favors." },
+      { id: 5, title: "Traditional House Warming", category: "House Warming", price: 25000, img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80", desc: "Authentic marigold floral decor, puja setup & satvik banana leaf feast." },
+      { id: 6, title: "Premier Corporate Summit", category: "Corporate Event", price: 50000, img: "assets/gallery/corporate_gala_dining.jpg", desc: "High-impact summits, LED video walls, high-speed WiFi & VIP catering." },
+      { id: 7, title: "Golden Anniversary Gala", category: "Anniversary", price: 30000, img: "assets/gallery/grand_wedding_stage.jpg", desc: "Candlelight dining setups, romantic flower arches & live violinist." },
+      { id: 8, title: "Mega Campus College Fest", category: "College Fest", price: 80000, img: "assets/gallery/college_fest_confetti.jpg", desc: "Concert truss stages, EDM DJ rigs, food stalls & crowd security." }
+    ];
+
+    // 15 Complete Services Detailed Catalog
+    const SERVICES_DATA = [
+      { id: "decor", name: "Decoration", icon: "✨", img: "assets/gallery/grand_wedding_stage.jpg", price: "Starts at ₹15,000", tagline: "Bespoke floral, theme, balloon, and stage decorations.", desc: "Transform any venue into a magical masterpiece. Our master decor stylists specialize in custom theme backdrops, imported fresh flower domes, fairy light tunnels, balloon arches, neon signs, velvet drapes, crystal chandeliers, and mandap carving.", features: ["Custom Theme Backdrops & Stage Sets", "Imported Dutch Roses & Orchid Floral Domes", "Fairy Light Canopies & LED Neon Accents", "Character Balloon Sculptures & Entrance Arches", "Royal Mandap & Crystal Chandelier Setup"] },
+      { id: "photo", name: "Photography", icon: "📸", img: "https://images.unsplash.com/photo-1537633552985-df8429e8048b?auto=format&fit=crop&w=1200&q=80", price: "Starts at ₹12,000", tagline: "4K candid photography, pre-wedding shoots, and high-res portraits.", desc: "Capture emotions that last forever. Our award-winning photography crew uses full-frame 4K camera gear, prime lenses, and professional studio lighting to capture raw candid moments, couple portraits, group photos, and high-resolution event albums.", features: ["Full-Frame 4K Candid & Portrait Photography", "Pre-Event & Couple Outdoor Photoshoot", "High-Res Retouched Digital Album", "Instant Photo Booth & 360 Spin Camera", "Framed Canvas Print Deliverables"] },
+      { id: "video", name: "Videography", icon: "🎥", img: "assets/gallery/college_fest_confetti.jpg", price: "Starts at ₹18,000", tagline: "Cinematic films, teaser trailers, drone video & live streaming.", desc: "Relive your celebration like a movie. We produce Bollywood-style cinematic trailers, full-length event documentaries, 4K aerial drone footage, and HD multi-camera YouTube/Zoom live streams for long-distance family and friends.", features: ["Cinematic 4K Event Feature Film", "Same-Day 60-Second Instagram Teaser", "Aerial 4K Drone Footage Coverage", "Multi-Cam Live Streaming (YouTube/Zoom)", "Raw Uncut Video Storage Archives"] },
+      { id: "food", name: "Food Catering", icon: "🍲", img: "assets/gallery/corporate_gala_dining.jpg", price: "Starts at ₹450 / plate", tagline: "5-star multi-cuisine buffets & live street food counters.", desc: "Treat your guests to an unforgettable gastronomic journey. Our master chefs prepare authentic Indian regional thalis, Continental, Pan-Asian, Italian, and Mediterranean buffets alongside live chaat, pasta, cocktail, and dessert bars.", features: ["Multi-Cuisine Buffet (North/South Indian, Chinese, Italian)", "Live Interactive Street Food & Pasta Counters", "Artisanal Mocktail & Fresh Juice Bar", "Traditional Banana Leaf Feasts & Royal Thalis", "Hygienic 5-Star Uniformed Service Crew"] },
+      { id: "music", name: "Music & Live Band", icon: "🎶", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80", price: "Starts at ₹15,000", tagline: "Live bands, symphony orchestras, and acoustic instrumental music.", desc: "Set the perfect ambient mood with soul-stirring live sound. Choose from acoustic guitar duos, Classical fusion violin & flute ensembles, traditional Shehnai masters, or a full 10-piece live concert band.", features: ["Live Instrumental Symphony & Acoustic Duos", "Classical Violin, Flute & Sitar Fusion", "Full Live Concert Band Stage Rigs", "Custom Setlist Curation for Every Ritual", "High-Clear Acoustic Sound Setup"] },
+      { id: "dj", name: "Live DJ", icon: "🎧", img: "assets/gallery/college_fest_confetti.jpg", price: "Starts at ₹20,000", tagline: "Top DJs, high-power sound rigs, fog machines & laser lights.", desc: "Keep the dance floor packed all night long! Our celebrity DJs play electrifying Bollywood, EDM, Commercial, Punjabi, and Retro hits with concert-grade JBL line arrays, CO2 jet cannons, fog machines, and intelligent laser lights.", features: ["Celebrity Wedding & Club DJ Setup", "JBL Concert Line Array Audio Rigs", "CO2 Jet Cannons & Low-Lying Fog Effects", "Dynamic Intelligent Laser Lighting", "Interactive Crowd Hype MC Coordination"] }
+    ];
+
+    const FACILITIES = {
+      "Birthday Party": ["Balloon Decoration", "Theme Decor", "Cartoon Mascot", "Stage Setup", "Cake Arrangement", "4K Photo/Video", "DJ Music", "Magic Show", "Games & Prizes", "Return Gifts", "Food Catering", "Snacks Counter", "Chocolate Fountain", "Kids Play Castle", "LED Lights", "Welcome Board", "Flower Decor", "Sound System", "Parking", "Security"],
+      "Wedding": ["Mandap Decoration", "Luxury Stage", "Bridal Entry", "Groom Baraat", "Flower Decor", "Cinematography", "Drone Shoot", "5-Star Catering", "Wedding Cake", "Makeup Artist", "Mehendi Setup", "Haldi Setup", "Sangeet Stage", "Live Orchestra", "Luxury Car Arrival", "Accommodation", "Guest Management", "Return Gifts"],
+      "Corporate Event": ["Conference Hall", "Laser Projectors", "LED Video Wall", "Branding Banners", "Registration Desk", "AV Systems", "High-speed WiFi", "Executive Buffet", "Coffee Station", "Certificates & Badges", "Corporate Emcee", "Live Stream Webcast"]
+    };
+
+    function renderWhyUs() {
+      const container = document.getElementById('whyus-grid');
+      container.innerHTML = WHYUS_DATA.map(item => `
+        <div class="glass-card" style="padding: 28px; text-align: center; cursor: pointer;" onclick="viewWhyUsDetails('${item.id}')">
+          <div style="font-size: 2.5rem; margin-bottom: 12px;">${item.icon}</div>
+          <h3 style="font-size: 1.15rem; margin-bottom: 8px;">${item.title}</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 14px;">${item.tagline}</p>
+          <button class="btn btn-secondary btn-sm" style="width: 100%;">Learn More →</button>
+        </div>
+      `).join('');
+    }
+
+    function viewWhyUsDetails(id) {
+      const item = WHYUS_DATA.find(x => x.id === id);
+      if (!item) return;
+
+      const container = document.getElementById('whyus-details-card');
+      container.innerHTML = `
+        <div style="display: flex; gap: 32px; flex-wrap: wrap; align-items: center; margin-bottom: 32px;">
+          <div style="font-size: 4rem; background: var(--bg-glass); width: 100px; height: 100px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 1px solid var(--glass-border);">${item.icon}</div>
+          <div style="flex: 1;">
+            <span class="badge badge-gold" style="margin-bottom: 8px;">Why EventCraft</span>
+            <h1 style="font-size: 2.6rem; margin: 6px 0;">${item.title}</h1>
+            <p style="color: var(--text-muted); font-size: 1.1rem; line-height: 1.7; margin-bottom: 20px;">${item.desc}</p>
+            <button onclick="openBookingModal()" class="btn btn-primary btn-lg">⚡ Plan Your Event With Us</button>
+          </div>
+        </div>
+        <h2 style="margin-bottom: 20px;">Our Standard Guarantees</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;">
+          ${item.highlights.map(h => `
+            <div class="glass-card" style="padding: 18px; display: flex; align-items: center; gap: 12px; background: var(--bg-glass); border: 1px solid var(--glass-border);">
+              <span style="color: var(--accent-gold); font-size: 1.2rem;">✓</span>
+              <span style="font-weight: 600; font-size: 0.95rem;">${h}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      showSection('whyus-details');
+    }
+
+    function renderPackages() {
+      const container = document.getElementById('packages-grid');
+      container.innerHTML = PACKAGES_DATA.map(pkg => `
+        <div class="glass-card" style="padding: 36px; text-align: center; ${pkg.badge ? 'border-color: var(--accent-purple);' : ''}">
+          ${pkg.badge ? `<span class="badge badge-gold">${pkg.badge}</span><br/><br/>` : `<span class="badge">${pkg.tier}</span><br/><br/>`}
+          <h3 style="font-size: 2.2rem; margin-bottom: 12px;" class="text-gold">${pkg.price}</h3>
+          <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 0.92rem;">${pkg.tagline}</p>
+          <div style="display: flex; gap: 10px;">
+            <button onclick="viewPackageDetails('${pkg.id}')" class="btn btn-secondary btn-sm" style="flex: 1;">View Breakdown</button>
+            <button onclick="openBookingModal('', '${pkg.tier}')" class="btn btn-primary btn-sm" style="flex: 1;">Select ${pkg.tier.split(' ')[0]}</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function viewPackageDetails(pkgId) {
+      const pkg = PACKAGES_DATA.find(x => x.id === pkgId);
+      if (!pkg) return;
+
+      const container = document.getElementById('package-details-card');
+      container.innerHTML = `
+        <div style="display: flex; gap: 32px; flex-wrap: wrap; align-items: center; margin-bottom: 36px;">
+          <div style="flex: 1;">
+            ${pkg.badge ? `<span class="badge badge-gold">${pkg.badge}</span>` : `<span class="badge">${pkg.tier}</span>`}
+            <h1 style="font-size: 2.8rem; margin: 12px 0 6px 0;" class="text-gold">${pkg.price}</h1>
+            <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px;">${pkg.desc}</p>
+            <button onclick="openBookingModal('', '${pkg.tier}')" class="btn btn-gold btn-lg">⚡ Book ${pkg.tier}</button>
+          </div>
+        </div>
+        <h2 style="margin-bottom: 20px;">Full Package Breakdown</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px;">
+          ${pkg.details.map(d => `
+            <div class="glass-card" style="padding: 20px;">
+              <span class="badge" style="margin-bottom: 8px;">${d.cat}</span>
+              <p style="font-weight: 600; font-size: 0.98rem; margin-top: 6px;">${d.item}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      showSection('package-details');
+    }
+
+    function renderEvents() {
+      const container = document.getElementById('events-grid');
+      container.innerHTML = EVENTS_DATA.map(ev => `
+        <div class="glass-card" style="overflow: hidden;">
+          <img src="${ev.img}" alt="${ev.title}" style="width: 100%; height: 180px; object-fit: cover;" />
+          <div style="padding: 20px;">
+            <span class="badge">${ev.category}</span>
+            <h3 style="font-size: 1.15rem; margin: 10px 0 6px 0;">${ev.title}</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 14px;">${ev.desc}</p>
+            <div style="font-weight: 700; margin-bottom: 14px;">
+              Starts at <span class="text-gold" style="font-size: 1.2rem;">₹${ev.price.toLocaleString('en-IN')}</span>
+            </div>
+            <button onclick="viewEventDetails(${ev.id})" class="btn btn-primary btn-sm" style="width: 100%;">View Details & Facilities</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderServices() {
+      const container = document.getElementById('services-grid');
+      container.innerHTML = SERVICES_DATA.map(s => `
+        <div class="glass-card" style="padding: 28px; text-align: center; cursor: pointer;" onclick="viewServiceDetails('${s.id}')">
+          <div style="font-size: 2.5rem; margin-bottom: 12px;">${s.icon}</div>
+          <h3 style="font-size: 1.2rem; margin-bottom: 8px;">${s.name}</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">${s.tagline}</p>
+          <button class="btn btn-secondary btn-sm" style="width: 100%;">Explore Details →</button>
+        </div>
+      `).join('');
+    }
+
+    function viewServiceDetails(serviceId) {
+      const s = SERVICES_DATA.find(x => x.id === serviceId);
+      if (!s) return;
+
+      const container = document.getElementById('service-details-card');
+      container.innerHTML = `
+        <div style="display: flex; gap: 36px; flex-wrap: wrap; align-items: center; margin-bottom: 36px;">
+          <img src="${s.img}" alt="${s.name}" style="width: 100%; max-width: 480px; height: 320px; object-fit: cover; border-radius: 16px;" />
+          <div style="flex: 1;">
+            <div style="font-size: 3rem; margin-bottom: 8px;">${s.icon}</div>
+            <h1 style="font-size: 2.6rem; margin-bottom: 8px;">${s.name}</h1>
+            <p style="color: var(--accent-gold); font-weight: 700; font-size: 1.2rem; margin-bottom: 16px;">${s.price}</p>
+            <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.7; margin-bottom: 24px;">${s.desc}</p>
+            <button onclick="openBookingModal()" class="btn btn-primary btn-lg">⚡ Book This Service</button>
+          </div>
+        </div>
+        <h2 style="margin-bottom: 20px;">What's Included in ${s.name}</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;">
+          ${s.features.map(f => `
+            <div class="glass-card" style="padding: 18px; display: flex; align-items: center; gap: 12px; background: var(--bg-glass); border: 1px solid var(--glass-border);">
+              <span style="color: var(--accent-gold); font-size: 1.2rem;">✓</span>
+              <span style="font-weight: 600; font-size: 0.95rem;">${f}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      showSection('service-details');
+    }
+
+    function viewEventDetails(id) {
+      const ev = EVENTS_DATA.find(x => x.id === id);
+      if (!ev) return;
+
+      const facilities = FACILITIES[ev.category] || FACILITIES["Birthday Party"];
+      const detailsContainer = document.getElementById('event-details-card');
+      
+      detailsContainer.innerHTML = `
+        <div style="display: flex; gap: 32px; flex-wrap: wrap; align-items: center; margin-bottom: 32px;">
+          <img src="${ev.img}" alt="${ev.title}" style="width: 100%; max-width: 450px; height: 280px; object-fit: cover; border-radius: 16px;" />
+          <div style="flex: 1;">
+            <span class="badge badge-gold" style="margin-bottom: 12px;">${ev.category}</span>
+            <h1 style="font-size: 2.4rem; margin: 8px 0;">${ev.title}</h1>
+            <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 1.05rem;">${ev.desc}</p>
+            <h3 class="text-gold" style="font-size: 1.8rem; margin-bottom: 20px; color: var(--accent-gold);">₹${ev.price.toLocaleString('en-IN')}</h3>
+            <button onclick="openBookingModal('${ev.category}')" class="btn btn-primary btn-lg">⚡ Book Now</button>
+          </div>
+        </div>
+        <h2 style="margin-bottom: 20px;">Included Facilities (${facilities.length} Included)</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px;">
+          ${facilities.map(f => `
+            <div class="glass-card" style="padding: 16px; display: flex; align-items: center; gap: 10px; background: var(--bg-glass); border: 1px solid var(--glass-border); border-radius: 8px;">
+              <span style="font-size: 1.3rem;">✨</span>
+              <span style="font-weight: 600; font-size: 0.92rem;">${f}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      showSection('event-details');
+    }
+
+    function showSection(id) {
+      if (id === 'admin-portal' && !isAdminLoggedIn) {
+        accessAdminPortal();
+        return;
+      }
+      ['hero', 'portfolio', 'admin-portal', 'whyus', 'whyus-details', 'events', 'event-details', 'services', 'service-details', 'packages', 'package-details', 'about'].forEach(s => {
+        const el = document.getElementById(s);
+        if (el) el.style.display = (s === id || (id === 'hero' && (s === 'hero' || s === 'portfolio' || s === 'whyus' || s === 'events'))) ? 'block' : 'none';
+      });
+      if (id === 'portfolio') renderPortfolio();
+      if (id === 'admin-portal') renderAdminDashboard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openBookingModal(eventCategory = '', pkgTier = '') {
+      if (eventCategory) {
+        const sel = document.getElementById('b-event-type');
+        if (sel) sel.value = eventCategory;
+      }
+      if (pkgTier) {
+        const selPkg = document.getElementById('b-package');
+        if (selPkg) selPkg.value = pkgTier;
+      }
+      document.getElementById('booking-modal').classList.add('active');
+    }
+
+    function openLoginModal() {
+      document.getElementById('login-modal').classList.add('active');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    function handleBookingSubmit(ev) {
+      ev.preventDefault();
+      const name = document.getElementById('b-name').value;
+      const email = document.getElementById('b-email').value;
+      const phone = document.getElementById('b-phone').value;
+      const eventType = document.getElementById('b-event-type').value;
+      const pkg = document.getElementById('b-package').value;
+      const venue = document.getElementById('b-venue').value;
+      const date = document.getElementById('b-date').value;
+      const time = document.getElementById('b-time').value;
+      const guests = document.getElementById('b-guests').value || 150;
+      const budget = document.getElementById('b-budget').value || 65000;
+      const address = document.getElementById('b-address').value;
+      const req = document.getElementById('b-req').value;
+      const img = document.getElementById('b-img').value;
+
+      // Add to Real Admin Bookings in real time
+      const newId = `EVT-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+      adminBookings.unshift({
+        id: newId,
+        customer: name || "Customer",
+        email: email || `${name.toLowerCase().replace(/\s+/g, '')}@example.com`,
+        phone: phone || "+91 9876543210",
+        event: eventType,
+        package: pkg,
+        venue: venue || "Selected Venue",
+        date: date || "2026-08-15",
+        time: time || "Evening 18:00",
+        guests: parseInt(guests),
+        budget: parseFloat(budget),
+        address: address || "Not specified",
+        req: req || "No special instructions provided.",
+        img: img || "assets/gallery/mandap_wedding_ritual.jpg",
+        status: "Pending"
+      });
+
+      document.getElementById('booking-modal-body').innerHTML = `
+        <div style="text-align: center; padding: 20px 0;">
+          <div style="font-size: 3.5rem; margin-bottom: 12px;">🎉</div>
+          <h2 class="text-gradient" style="margin-bottom: 8px;">Reservation Request Submitted!</h2>
+          <p style="color: var(--text-muted); margin-bottom: 16px;">Thank you <strong>${name}</strong>! Your Booking ID is <strong>${newId}</strong>.</p>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px;">Our event director will review your details (Date: ${date}, Venue: ${venue}) and contact you at ${phone}.</p>
+          <button class="btn btn-primary" onclick="closeModal('booking-modal')">Done</button>
+        </div>
+      `;
+    }
+
+    function handleLoginSubmit(ev) {
+      ev.preventDefault();
+      document.getElementById('user-btn').innerText = '👤 John Doe';
+      closeModal('login-modal');
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+    }
+
+    // Initialize on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPortfolio();
+      renderWhyUs();
+      renderEvents();
+      renderServices();
+      renderPackages();
+    });
+  </script>
+</body>
+</html>
