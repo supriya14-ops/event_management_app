@@ -201,6 +201,42 @@
     }
     @media (max-width: 640px) {
       .grid-cols-4, .grid-cols-3, .grid-cols-2 { grid-template-columns: 1fr; }
+      .section-padding { padding: 50px 0; }
+      .hero-title { font-size: 2.3rem !important; }
+      .hero-subtitle { font-size: 1.05rem !important; }
+      .hero-btn-group { flex-direction: column !important; width: 100%; }
+      .hero-btn-group .btn { width: 100%; }
+    }
+
+    /* Mobile Responsive Navigation Drawer */
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 960px) {
+      .mobile-toggle { display: block; }
+      .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--nav-bg);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--glass-border);
+        flex-direction: column;
+        padding: 24px;
+        gap: 16px !important;
+        display: none !important;
+      }
+      .nav-menu.active {
+        display: flex !important;
+      }
     }
 
     /* Modal Overlay */
@@ -256,21 +292,22 @@
 
   <!-- Sticky Navigation Bar -->
   <nav style="position: sticky; top: 0; z-index: 1000; background: var(--nav-bg); backdrop-filter: blur(16px); border-bottom: 1px solid var(--glass-border); padding: 16px 0;">
-    <div class="container" style="display: flex; align-items: center; justify-content: space-between;">
+    <div class="container" style="display: flex; align-items: center; justify-content: space-between; position: relative;">
       <a href="#" onclick="showSection('hero'); return false;" style="display: flex; align-items: center; gap: 10px;">
         <span style="font-size: 1.8rem;">🎉</span>
         <span class="text-gradient" style="font-size: 1.6rem; font-weight: 800;">EventCraft</span>
       </a>
-      <div style="display: flex; align-items: center; gap: 20px;">
-        <a href="#" onclick="showSection('hero'); return false;" style="font-weight: 600;">Home</a>
-        <a href="#" onclick="showSection('events'); return false;" style="font-weight: 600;">Events</a>
-        <a href="#" onclick="showSection('portfolio'); return false;" style="font-weight: 600;">Previous Work</a>
-        <a href="#" onclick="showSection('whyus'); return false;" style="font-weight: 600;">Why Us</a>
-        <a href="#" onclick="showSection('services'); return false;" style="font-weight: 600;">Services</a>
-        <a href="#" onclick="showSection('packages'); return false;" style="font-weight: 600;">Packages</a>
-        <a href="#" onclick="showSection('about'); return false;" style="font-weight: 600;">About Us</a>
-        <button id="admin-nav-btn" onclick="accessAdminPortal()" class="btn btn-gold btn-sm">🔒 Admin Portal</button>
-        <button id="user-btn" onclick="openLoginModal()" class="btn btn-primary btn-sm">Login / Sign Up</button>
+      <button class="mobile-toggle" onclick="toggleMobileNav()">☰</button>
+      <div id="nav-menu" class="nav-menu" style="display: flex; align-items: center; gap: 20px;">
+        <a href="#" onclick="showSection('hero'); toggleMobileNav(); return false;" style="font-weight: 600;">Home</a>
+        <a href="#" onclick="showSection('events'); toggleMobileNav(); return false;" style="font-weight: 600;">Events</a>
+        <a href="#" onclick="showSection('portfolio'); toggleMobileNav(); return false;" style="font-weight: 600;">Previous Work</a>
+        <a href="#" onclick="showSection('whyus'); toggleMobileNav(); return false;" style="font-weight: 600;">Why Us</a>
+        <a href="#" onclick="showSection('services'); toggleMobileNav(); return false;" style="font-weight: 600;">Services</a>
+        <a href="#" onclick="showSection('packages'); toggleMobileNav(); return false;" style="font-weight: 600;">Packages</a>
+        <a href="#" onclick="showSection('about'); toggleMobileNav(); return false;" style="font-weight: 600;">About Us</a>
+        <button id="admin-nav-btn" onclick="accessAdminPortal(); toggleMobileNav();" class="btn btn-gold btn-sm">🔒 Admin Portal</button>
+        <button id="user-btn" onclick="openLoginModal(); toggleMobileNav();" class="btn btn-primary btn-sm">Login / Sign Up</button>
         <button onclick="toggleTheme()" style="background: none; border: none; cursor: pointer; font-size: 1.3rem;" title="Toggle Theme">☀️</button>
       </div>
     </div>
@@ -280,13 +317,13 @@
   <section id="hero" style="min-height: 85vh; display: flex; align-items: center; justify-content: center; background-image: linear-gradient(to bottom, rgba(10,14,26,0.6), rgba(10,14,26,0.95)), url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80'); background-size: cover; background-position: center; text-align: center; padding: 60px 24px;">
     <div class="container">
       <span class="badge badge-gold" style="margin-bottom: 18px;">✨ Premier Event Planning & Management</span>
-      <h1 style="font-size: 3.8rem; line-height: 1.15; margin-bottom: 20px;">
+      <h1 class="hero-title" style="font-size: 3.8rem; line-height: 1.15; margin-bottom: 20px;">
         Creating <span class="text-gradient">Unforgettable</span> Memories
       </h1>
-      <p style="font-size: 1.3rem; color: var(--text-muted); max-width: 680px; margin: 0 auto 36px auto;">
+      <p class="hero-subtitle" style="font-size: 1.3rem; color: var(--text-muted); max-width: 680px; margin: 0 auto 36px auto;">
         We Plan Your Events Like Our Own. From royal weddings to high-octane corporate galas, birthdays & college fests.
       </p>
-      <div style="display: flex; gap: 16px; justify-content: center;">
+      <div class="hero-btn-group" style="display: flex; gap: 16px; justify-content: center;">
         <button onclick="openBookingModal()" class="btn btn-primary btn-lg">📅 Book Now</button>
         <button onclick="showSection('portfolio')" class="btn btn-secondary btn-lg">📸 Previous Work</button>
         <button onclick="showSection('events')" class="btn btn-secondary btn-lg">🔍 Explore Events</button>
@@ -1338,6 +1375,13 @@
       const current = document.documentElement.getAttribute('data-theme');
       const next = current === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
+    }
+
+    function toggleMobileNav() {
+      const navMenu = document.getElementById('nav-menu');
+      if (navMenu) {
+        navMenu.classList.toggle('active');
+      }
     }
 
     // Initialize on page load
